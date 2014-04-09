@@ -1,0 +1,23 @@
+Using an enum with this should be as easy as in most languages with native enumerated types! For For demonstrative purposes, we're using the <code>days</code> enum type we made in [[Creation]].
+
+== Example using <code>switch</code> ==
+<code>switch</code> statements are really enum's bread and butter. It's what enumerated types were invented for, and this library doesn't slack on that! You can use the enumeration constants in your enum type just like you can integers in JavaScript! Here, <code>someValue</code> might come from a <code>select</code> dropdown or some other input that's usually harder to interpret.
+
+<pre>
+switch(someValue)
+{
+	case days.Monday:
+		return "That's a hard one...";
+	
+	case days.Wednesday:
+		return "Hump day!!";
+	
+	case days.Friday:
+		return "Time to party at the Pwawty Cloughb!";
+	
+	default:
+		if (days.all.length <= someValue) // if someValue is in our enum
+			throw "Sorry, " + days.keys[someValue] + " is not supported.";
+		else
+			throw "You must use a value in the 'days' enum.";
+}</pre>
