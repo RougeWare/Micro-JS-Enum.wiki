@@ -1,0 +1,34 @@
+The features in this page are of this micro enum implementation. For demonstrative purposes, we're using the <code>days</code> enum type we made in [[Creation]].
+
+
+== Enumeration constants ==
+Each enum type comes with all the enumeration constants (or keys) specified when it was created. The ordinals of these are technically editable, but editing them is highly discouraged.
+
+=== Example ===
+<pre>days.Sunday
+days.Monday
+days.Tuesday
+days.Wednesday
+days.Thursday
+days.Friday
+days.Saturday</pre>
+
+
+== All values as an array ==
+Each enum type comes with a variable <code>all</code> that contains integers representing the ordinals of the types in this enum. Again, it is highly discouraged to edit this variable or its contents.
+
+This can be used to find the number of constants, and to test if one of these constants matches an integer.
+
+=== Example ===
+<pre>days.all</pre>
+
+
+== All constants as an array ==
+Each enum type comes with an variable <code>keys</code> all enumeration constants. As with everything else in this, it's highly discouraged to edit this variable or its contents.
+
+=== Example ===
+<pre>days.keys</pre>
+
+
+== See Also ==
+* [[Use]] on how to use these features
