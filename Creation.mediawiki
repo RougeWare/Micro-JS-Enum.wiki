@@ -1,0 +1,8 @@
+After including <code>micro-enum.js</code> in your page, to create a new enum, simply create a new variable with an arbitrary name, and set it equal to the return of the Enum function. Inside the Enum function, you list any number of keys as strings. The text in these strings have the same constraints as [http://stackoverflow.com/a/9337047/453435 JavaScript variable names]. No exception will be thrown if you use whitespace or any other special character, but it will also not be accessible as it should be.
+
+== Example ==
+<pre lang="javascript">var days = Enum("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday");</pre>
+
+== See Also ==
+* [[Features]] for what you get with this
+* [[Use]] for how to use this
