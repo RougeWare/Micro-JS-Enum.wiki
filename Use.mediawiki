@@ -1,8 +1,11 @@
 Using an enum with this should be as easy as in most languages with native enumerated types! For For demonstrative purposes, we're using the <code>days</code> enum type we made in [[Creation]].
 
-== Example using <code>switch</code> ==
-<code>switch</code> statements are really enum's bread and butter. It's what enumerated types were invented for, and this library doesn't slack on that! You can use the enumeration constants in your enum type just like you can integers in JavaScript! Here, <code>someValue</code> might come from a <code>select</code> dropdown or some other input that's usually harder to interpret.
 
+
+== In <code>switch</code> statements ==
+<code>switch</code> statements are really enum's bread and butter. It's what enumerated types were invented for, and this library doesn't slack on that! You can use the enumeration constants in your enum type just like you can integers in JavaScript! Here, <code>someValue</code> might come from a <code><nowiki><select></nowiki></code> dropdown or some other input that's usually harder to interpret.
+
+=== Example ===
 <pre>
 switch(someValue)
 {
@@ -21,3 +24,37 @@ switch(someValue)
 		else
 			throw "You must use a value in the 'days' enum.";
 }</pre>
+
+
+
+== For <code><nowiki><select></nowiki></code> dropdowns ==
+Speaking of HTML <code><nowiki><select></nowiki></code> element, you can use this library to help you make and interpret one quite easily!
+
+=== Example ===
+Here, we assume you've already imported micro-enum.js. We also assume you're using jQuery, just so you don't have to look through gobs of DOM-altering JavaScript.
+
+<pre><nowiki>
+
+<label id="flavor_selection_label">What flavor would you like?</label>
+<output>Select an item to see it here!</output>
+
+<script type="text/javascript">
+var flavors = Enum("Vanilla", "Chocolate", "Strawberry");
+
+var label = $("#flavor_selection_label");
+label.append("<select id=\"flavor_selection_dropdown\" onchange=\"displayFlavorFrom(this)\"></select>");
+
+var dropdown = $("#flavor_selection_dropdown");
+dropdown.append("<option disabled selected>Select a flavor!</option>");
+
+for (value in flavors.all)
+    dropdown.append("<option value=\"" + value + "\">" + flavors.keys[value] + "</option>");
+
+function displayFlavorFrom(dropdown)
+{
+    $("output").text(flavors.keys[dropdown.value]);
+}
+</script>
+</nowiki></pre>
+
+<blockquote>See it in action at http://jsfiddle.net/Supuhstar/4VhnK/</blockquote>
