@@ -1,0 +1,6 @@
+'''Micro JS Enum''' is a 94-byte JavaScript enum implementation, based on [https://github.com/tolgaek/node-enum Tolgaek's node-enum].
+
+== Sections ==
+* [[Creation]]
+* [[Features]]
+* [[Use]]
