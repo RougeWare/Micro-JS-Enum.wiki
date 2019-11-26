@@ -13,10 +13,10 @@ switch(someValue)
 		return "That's a hard one...";
 	
 	case days.Wednesday:
-		return "Hump day!!";
+		return "Halfway there!!";
 	
 	case days.Friday:
-		return "Time to party at the Pwawty Cloughb!";
+		return "Time to party at the Party Club!";
 	
 	default:
 		if (days.all.length <= someValue) // if someValue is in our enum
